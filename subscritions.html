@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stylesSub.css">
+    <title>Подписки</title>
+</head>
+<body>
+    <header class="head">
+        <div class="icon"><li><a href="#"><img src="./image/logo.png" alt=""></a></li></div>
+        <div class="nav-container">
+            <div class="nav">
+                <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                <li><a href="./subscritions.html">Подписки</a></li>
+            </div>
+        </div>
+            <div class="nav2">
+                <li><a href="./login.html">Вход</a></li>
+                <li><a href="./login.html">Регистрация</a></li>
+            </div>
+    </header>
+
+    <!-- (Здесь позже будет контент страницы подписок) -->
+    <div style="padding: 100px 20px; text-align: center; color: #FFB273; min-height: 40vh;">
+        <h1>Подписки</h1>
+        <p>Раздел в разработке...</p>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Колонка 1: Лого и Поиск -->
+                <div class="footer-brand">
+                    <div class="footlog"><img src="./image/logo.png"></div>
+                    <div class="footer-search-box">
+                        <input type="text" placeholder="Поиск" class="footer-input">
+                    </div>
+                </div>
+    
+                <!-- Колонка 2: Меню -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Меню</h3>
+                    <ul class="footer-links">
+                        <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                        <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                        <li><a href="./subscritions.html">Подписки</a></li>
+                        <li><a href="admin.html" style="opacity: 0.15; font-size: 12px; text-decoration: none;" title="Admin">⚙️</a></li>
+                    </ul>
+                </div>
+    
+                <div class="footer-col">
+                    <h3 class="footer-title">Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Поддержка</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="footer-copyright">
+                Все права защищены 2025
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const nav2 = document.querySelector('.nav2');
+            
+            if (nav2) {
+                if (currentUser) {
+                    nav2.innerHTML = `
+                        <li><a href="profile.html">Личный кабинет</a></li>
+                        <li><a href="#" onclick="logout()">Выход</a></li>
+                    `;
+                } else {
+                    nav2.innerHTML = `
+                        <li><a href="./login.html">Вход</a></li>
+                        <li><a href="./login.html">Регистрация</a></li>
+                    `;
+                }
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'HonkaiStarRail.html';
+        }
+    </script>
+</body>
+</html>

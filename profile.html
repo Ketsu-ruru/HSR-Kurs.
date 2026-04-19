@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="head">
+        <div class="icon"><li><a href="#"><img src="./image/logo.png" alt=""></a></li></div>
+        <div class="nav-container">
+            <div class="nav">
+                <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                <li><a href="./subscritions.html">Подписки</a></li>
+            </div>
+        </div>
+        <div class="nav2">
+            <li><a href="profile.html">Личный кабинет</a></li>
+            <li><a href="#" onclick="logout()">Выход</a></li>
+        </div>
+    </header>
+
+    <div class="fon"></div>
+
+    <div class="profile-content">
+        <div class="profile-main">
+            <div class="profile-avatar">
+                <img src="./image/avatar-placeholder.png" alt="Avatar" id="mainAvatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22 viewBox=%220 0 150 150%22%3E%3Crect fill=%22%23081130%22 width=%22150%22 height=%22150%22/%3E%3Cpath fill=%22%23FFB273%22 d=%22M75 40c-19.3 0-35 15.7-35 35s15.7 35 35 35 35-15.7 35-35-15.7-35-35-35zm0 60c-13.8 0-25-11.2-25-25s11.2-25 25-25 25 11.2 25 25-11.2 25-25 25z%22/%3E%3C/svg%3E'">
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-header-row">
+                    <div class="profile-name-level">
+                        <h1 class="profile-name" id="userName">Victoria</h1>
+                        <span class="profile-level">Ур.1</span>
+                    </div>
+                    <button class="edit-btn" onclick="openEditModal()">✎ Редактировать</button>
+                </div>
+                
+                <div class="profile-tag" id="userTag">@0001</div>
+                <div class="profile-description" id="userDescription">
+                    Описание еще не добавлено...
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Подписки</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Подписчики</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="profile-tabs">
+            <button class="tab-btn active" onclick="showTab('articles')">Статьи</button>
+            <button class="tab-btn" onclick="showTab('answers')">Ответы</button>
+            <button class="tab-btn" onclick="showTab('reposts')">Репосты</button>
+            <button class="tab-btn" onclick="showTab('likes')">Нравится</button>
+            <button class="tab-btn" onclick="showTab('favorites')">Избранное</button>
+        </div>
+
+        <div class="tab-content">
+            <div id="articles" class="tab-pane active">
+                <div class="empty-state">
+                    <p>У вас пока нет статей</p>
+                </div>
+            </div>
+            <div id="answers" class="tab-pane">
+                <div class="empty-state">
+                    <p>Пока нет ответов</p>
+                </div>
+            </div>
+            <div id="reposts" class="tab-pane">
+                <div class="empty-state">
+                    <p>Пока нет репостов</p>
+                </div>
+            </div>
+            <div id="likes" class="tab-pane">
+                <div class="empty-state">
+                    <p>Пока ничего не понравилось</p>
+                </div>
+            </div>
+            <div id="favorites" class="tab-pane">
+                <div class="empty-state">
+                    <p>Избранное пусто</p>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footlog"><img src="./image/logo.png" alt=""></div>
+                    <div class="footer-search-box">
+                        <input type="text" placeholder="Поиск" class="footer-input">
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Меню</h3>
+                    <ul class="footer-links">
+                        <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                        <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                        <li><a href="./subscritions.html">Подписки</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Поддержка</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                Все права защищены 2025
+            </div>
+        </div>
+    </footer>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Редактировать профиль</h2>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            
+            <form id="editForm" onsubmit="saveProfile(event)">
+                <div class="form-group">
+                    <label>Аватар</label>
+                    <div class="avatar-edit">
+                        <img id="editAvatarPreview" src="" alt="Preview">
+                        <input type="file" id="avatarInput" accept="image/*" onchange="previewAvatar(event)">
+                        <button type="button" class="small-btn" onclick="document.getElementById('avatarInput').click()">Выбрать фото</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editUsername">Никнейм</label>
+                    <input type="text" id="editUsername" name="username" maxlength="20" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editUserTag">Юзертег</label>
+                    <input type="text" id="editUserTag" name="usertag" pattern="[0-9]{4}" maxlength="4" placeholder="0000" required>
+                    <small>Только 4 цифры</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editDescription">Описание</label>
+                    <textarea id="editDescription" name="description" maxlength="150" rows="3"></textarea>
+                    <small id="charCount">0/150</small>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" onclick="closeEditModal()">Отмена</button>
+                    <button type="submit" class="save-btn">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            loadProfileData();
+            
+            const descInput = document.getElementById('editDescription');
+            if (descInput) {
+                descInput.addEventListener('input', updateCharCount);
+            }
+            
+            const modal = document.getElementById('editModal');
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) closeEditModal();
+                });
+            }
+        });
+
+        function loadProfileData() {
+            if (!currentUser) return;
+            
+            const nameEl = document.getElementById('userName');
+            const tagEl = document.getElementById('userTag');
+            const descEl = document.getElementById('userDescription');
+            const avatarEl = document.getElementById('mainAvatar');
+            
+            if (nameEl) nameEl.textContent = currentUser.username || 'User';
+            if (tagEl) tagEl.textContent = '@' + (currentUser.usertag || '0001');
+            if (descEl) descEl.textContent = currentUser.description || 'Описание еще не добавлено...';
+            if (avatarEl && currentUser.avatar) avatarEl.src = currentUser.avatar;
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const tab = document.getElementById(tabName);
+            if (tab) tab.classList.add('active');
+            
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(tabName)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'HonkaiStarRail.html';
+        }
+
+        // === ФУНКЦИИ РЕДАКТИРОВАНИЯ ===
+
+        function openEditModal() {
+            if (!currentUser) return;
+            
+            const modal = document.getElementById('editModal');
+            
+            document.getElementById('editUsername').value = currentUser.username || '';
+            document.getElementById('editUserTag').value = currentUser.usertag || '';
+            document.getElementById('editDescription').value = currentUser.description || '';
+            
+            const avatarSrc = document.getElementById('mainAvatar')?.src;
+            if (avatarSrc) {
+                document.getElementById('editAvatarPreview').src = avatarSrc;
+            }
+            
+            updateCharCount();
+            
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editModal');
+            if (modal) modal.classList.remove('active');
+            const form = document.getElementById('editForm');
+            if (form) form.reset();
+        }
+
+        function previewAvatar(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('editAvatarPreview').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateCharCount() {
+            const textarea = document.getElementById('editDescription');
+            const count = document.getElementById('charCount');
+            if (textarea && count) {
+                count.textContent = `${textarea.value.length}/150`;
+            }
+        }
+
+        function saveProfile(event) {
+            event.preventDefault();
+            
+            if (!currentUser) return;
+            
+            const username = document.getElementById('editUsername').value.trim();
+            const usertag = document.getElementById('editUserTag').value;
+            const description = document.getElementById('editDescription').value.trim();
+            const avatarInput = document.getElementById('avatarInput');
+            
+            if (!/^\d{4}$/.test(usertag)) {
+                alert('Юзертег должен содержать ровно 4 цифры!');
+                return;
+            }
+            
+            currentUser.username = username;
+            currentUser.usertag = usertag;
+            currentUser.description = description;
+            
+            if (avatarInput && avatarInput.files[0]) {
+                const file = avatarInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentUser.avatar = e.target.result;
+                    finishSave();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                finishSave();
+            }
+        }
+
+        function finishSave() {
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            loadProfileData();
+            
+            closeEditModal();
+            
+            alert('Профиль успешно обновлён! ✨');
+        }
+    </script>
+</body>
+</html>

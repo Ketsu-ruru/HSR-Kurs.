@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и Регистрация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #081130;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #081130;
+            border: 2px solid #FFB273;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 28px;
+            font-weight: 300;
+            color: #FFB273;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid #FFB273;
+        }
+
+        .tab:hover {
+            opacity: 0.8;
+        }
+
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #FFB273;
+            margin-bottom: 8px;
+            font-size: 18px;
+            font-weight: 300;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: transparent;
+            border: 1px solid #FFB273;
+            color: #FFB273;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FFB273;
+            box-shadow: 0 0 10px rgba(255, 178, 115, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 178, 115, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #FFB273;
+            color: #081130;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #ffa05a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 178, 115, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #FFB273;
+        }
+
+        .switch-form a {
+            color: #FFB273;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .switch-form a:hover {
+            opacity: 0.8;
+        }
+
+        /* Стили для сообщений */
+        .alert {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .alert-success {
+            background: #51cf66;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Блок для сообщений об ошибках/успехе -->
+        <div id="messageBlock" style="display: none;"></div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showForm('login')">Вход</div>
+            <div class="tab" onclick="showForm('register')">Регистрация</div>
+        </div>
+
+        <!-- Форма входа -->
+        <div id="loginForm" class="form-container active">
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Эл. почта/Номер телефона</label>
+                    <input type="text" id="login-email" name="login_email" placeholder="Введите эл. почту/номер телефона..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" name="login_password" placeholder="Введите пароль..." required>
+                </div>
+
+                <button type="submit" class="btn">Войти в аккаунт</button>
+            </form>
+            <div class="switch-form">
+                Нет аккаунта? <a onclick="showForm('register')">Зарегистрироваться</a>
+            </div>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="registerForm" class="form-container">
+                <form id="register-form">
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="username" placeholder="Введите имя..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Эл. почта/Номер телефона</label>
+                    <input type="text" id="email" name="email" placeholder="Введите эл. почту/номер телефона..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" placeholder="Введите пароль..." required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Повторный пароль</label>
+                    <input type="password" id="confirm-password" name="password_confirm" placeholder="Введите повторно пароль..." required>
+                </div>
+
+                <button type="submit" class="btn">Создать аккаунт</button>
+            </form>
+            <div class="switch-form">
+                Уже есть аккаунт? <a onclick="showForm('login')">Войти</a>
+            </div>
+        </div>
+    </div>
+
+<script>
+    function showForm(formType) {
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.form-container').forEach(form => form.classList.remove('active'));
+
+        if (formType === 'login') {
+            document.querySelectorAll('.tab')[0].classList.add('active');
+            document.getElementById('loginForm').classList.add('active');
+        } else {
+            document.querySelectorAll('.tab')[1].classList.add('active');
+            document.getElementById('registerForm').classList.add('active');
+        }
+    }
+
+    // РЕГИСТРАЦИЯ
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const passwordConfirm = document.getElementById('confirm-password').value;
+        
+        // Проверка паролей
+        if (password !== passwordConfirm) {
+            alert('Пароли не совпадают!');
+            return;
+        }
+        
+        // Проверка на пустые поля
+        if (!username || !email || !password) {
+            alert('Заполните все поля!');
+            return;
+        }
+        
+        // Получаем существующих пользователей
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        
+        // Проверяем, есть ли такой email
+        if (users.find(u => u.email === email)) {
+            alert('Пользователь с таким email уже существует!');
+            return;
+        }
+        
+        // Сохраняем нового пользователя
+        users.push({
+            id: Date.now(),
+            username: username,
+            email: email,
+            password: password, // В реальном проекте так не делают!
+            createdAt: new Date().toISOString()
+        });
+        
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        alert('Регистрация успешна! Теперь войдите.');
+        showForm('login');
+        this.reset();
+    });
+
+    // ВХОД
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        
+        // Получаем пользователей
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        
+        // Ищем пользователя
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+            // Сохраняем текущего пользователя
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            
+            // Перенаправляем на главную
+            window.location.href = 'HonkaiStarRail.html';
+        } else {
+            alert('Неверный email или пароль!');
+        }
+    });
+
+    // Показ сообщений из URL
+    window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+        const success = urlParams.get('success');
+        
+        if (error) {
+            alert(decodeURIComponent(error));
+        }
+        
+        if (success === 'registered') {
+            alert('Регистрация успешна! Теперь войдите.');
+            showForm('login');
+        }
+    });
+</script>
+</body>
+</html>

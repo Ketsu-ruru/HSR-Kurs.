@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>HSR:Menu</title>
+</head>
+<body>
+    <header class="head">
+        <div class="icon"><li><a href="#"><img src="./image/logo.png" alt=""></a></li></div>
+        <div class="nav-container">
+            <div class="nav">
+                <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                <li><a href="./subscritions.html">Подписки</a></li>
+            </div>
+        </div>
+        <div class="nav2">
+            <li><a href="login.html">Вход</a></li>
+            <li><a href="login.html">Регистрация</a></li>
+        </div>
+    </header>
+    
+    <div class="fon"></div>
+    
+    <div class="AHA">
+        <div class="search">
+            <form action="/search" method="get">  
+                <input type="text" name="query" placeholder="Поиск...">  
+            </form>
+        </div>
+    </div>
+
+    <div class="character">
+        <h1>Персонажи</h1>
+        <div class="characters-section">
+            <div class="characters-container">
+                <button class="scroll-btn" onclick="scrollCharacters(-1)">❮</button>
+                <div class="characters-wrapper" id="charactersWrapper">
+                    <div class="characters-list" id="charactersList">
+                        <div class="loading">Загрузка персонажей...</div>
+                    </div>
+                </div>
+                <button class="scroll-btn" onclick="scrollCharacters(1)">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="akt">
+        <h1>Актуально</h1>
+    </div>
+
+    <!-- СКРОЛЛ ПЕРСОВ -->
+    <div class="tr" id="charactersGrid"></div>
+    </div>
+
+    <div class="rek">
+        <h1>Рекомендации</h1>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footlog"><img src="./image/logo.png" alt=""></div>
+                    <div class="footer-search-box">
+                        <input type="text" placeholder="Поиск" class="footer-input">
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Меню</h3>
+                    <ul class="footer-links">
+                        <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                        <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                        <li><a href="./subscritions.html">Подписки</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Поддержка</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="admin.html" style="opacity: 0.15; font-size: 12px; text-decoration: none;" title="Admin Panel">⚙️</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                Все права защищены 2025
+            </div>
+        </div>
+    </footer>
+
+    <script src="Hsr.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const characters = JSON.parse(localStorage.getItem('hsr_characters')) || [];
+                const grid = document.getElementById('charactersGrid');
+                
+                if (grid && characters.length > 0) {
+                    grid.innerHTML = characters.map(char => `
+                        <div class="char">
+                            <a href="#" class="rt">
+                                <img src="${char.image}" alt="${char.name}" 
+                                    onerror="this.src='./image/Ceridra.png'">
+                            </a>
+                            <div class="info">
+                                <li><a href="#"><h1>${char.name}</h1></a></li>
+                                <p>${char.description || 'Описание пока не добавлено.'}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                } else if (grid) {
+                    grid.innerHTML = '<p style="color:#FFB273; width:100%; text-align:center;">Персонажи пока не добавлены.</p>';
+                }
+            });
+        </script>
+
+    <script>
+        // Проверка входа
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const nav2 = document.querySelector('.nav2');
+            
+            if (nav2) {
+                if (currentUser) {
+                    nav2.innerHTML = `
+                        <li><a href="profile.html">Личный кабинет</a></li>
+                        <li><a href="#" onclick="logout()">Выход</a></li>
+                    `;
+                } else {
+                    nav2.innerHTML = `
+                        <li><a href="login.html">Вход</a></li>
+                        <li><a href="login.html">Регистрация</a></li>
+                    `;
+                }
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'HonkaiStarRail.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles2.css">
+    <title>HSR:Menu</title>
+</head>
+<body>
+    <header class="head">
+        <div class="icon"><li><a href="#"><img src="./image/logo.png" alt=""></a></li></div>
+        <div class="nav-container">
+            <div class="nav">
+                <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                <li><a href="./subscritions.html">Подписки</a></li>
+            </div>
+        </div>
+            <div class="nav2">
+                <li><a href="./login.html">Вход</a></li>
+                <li><a href="./login.html">Регистрация</a></li>
+            </div>
+    </header>
+    <div class="fon"></div>
+    
+    <div class="AHA">
+        <div class="search">
+            <form action="/search" method="get">  
+                <input type="text" name="query" placeholder="Поиск...">  
+            </form>
+        </div>
+    </div>
+    <div class="character">
+        <h1>Персонажи</h1>
+    </div>
+
+    <div class="tr">
+        <div class="char">
+            <a href="#"  class="rt"><img src="./image/YaoGuan.png" alt=""></a>
+            <div class="info">
+            <li><a href="#"><h1>Яо Гуан</h1></a></li>
+            <p>Яо Гуан — Прозорливый Стратег альянса Сяньчжоу и командующая Облачными Рыцарями...</p>
+            </div>
+        </div>
+
+    <div class="char">
+        <a href="#" class="rt"><img src="./image/Evernight.png"></a>
+        <div class="info">
+            <li><a href="#"><h1>Темень</h1></a></li>
+            <p>Темень — второе «я» Март 7, возникшее из тени для защиты самой жизнерадостной...</p>
+        </div>
+    </div>
+
+    <div class="char">
+        <a href="#"  class="rt"><img src="./image/BlackSwan.png"></a>
+        <div class="info">
+            <li><a href="#"><h1>Черный Лебедь</h1></a></li>
+            <p>Чёрный Лебедь — хранительница памяти Сада воспоминаний. Она таинственная и изящная...</p>
+        </div>
+    </div>
+
+    <div class="char">
+        <a href="#" class="rt"><img src="./image/Gis.png"></a>
+        <div class="info">
+            <li><a href="#"><h1>Гисиленса</h1></a></li>
+            <p>Гисиленса — персонаж игры Honkai: Star Rail, полубогиня морей. Родилась в Стиксии...</p>
+        </div>
+    </div>
+
+    <div class="char">
+        <a href="#" class="rt"><img src="./image/Ceridra.png"></a>
+        <div class="info">
+            <li><a href="#"><h1>Керидра</h1></a></li>
+            <p>Керидра — правительница главного города Амфореуса, вершительница судеб и... </p>
+        </div>
+    </div>
+
+    <div class="char">
+        <a href="#" class="rt"><img src="./image/Rappa.png"></a>
+        <div class="info">
+            <li><a href="#"><h1>Раппа</h1></a></li>
+            <p>Раппа в HSR — легендарная представительница Пути Эрудиции мнимого типа элемента...</p>
+        </div>
+    </div>
+    </div>
+
+
+    <div class="rek">
+        <h1>Рекомендации</h1>
+        <!--Здесь аккаунты и через пчп-->
+    </div>
+
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Колонка 1: Лого и Поиск -->
+            <div class="footer-brand">
+                <div class="footlog"><img src="./image/logo.png"></div>
+                <div class="footer-search-box">
+                    <input type="text" placeholder="Поиск" class="footer-input">
+                </div>
+            </div>
+
+            <!-- Колонка 2: Меню -->
+            <div class="footer-col">
+                <h3 class="footer-title">Меню</h3>
+                <ul class="footer-links">
+                    <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                    <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                    <li><a href="./subscritions.html">Подписки</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 3: Помощь -->
+            <div class="footer-col">
+                <h3 class="footer-title">Помощь</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Поддержка</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            Все права защищены 2025
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        
+        const nav2 = document.querySelector('.nav2');
+        if (nav2) {
+            if (currentUser) {
+                nav2.innerHTML = `
+                    <li><a href="profile.html">Личный кабинет</a></li>
+                    <li><a href="#" onclick="logout()">Выход</a></li>
+                `;
+            } else {
+                nav2.innerHTML = `
+                    <li><a href="login.html">Вход</a></li>
+                    <li><a href="login.html">Регистрация</a></li>
+                `;
+            }
+        }
+    });
+
+    function logout() {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'HonkaiStarRail.html';
+    }
+</script>
+
+</body>
+</html>
+

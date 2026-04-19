@@ -1,0 +1,296 @@
+@font-face {
+    font-family: "Inter";
+    src: url(./Font/Inter-Light.otf);
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #081130;
+    font-family: Inter;
+    color: white;
+    padding: 15px 120px;
+}
+
+h1 {
+    color: #FFB273;
+    font-size: 60px;
+}
+
+.icon img {
+    width: 108px;
+}
+
+.icon li {
+    list-style: none;
+}
+
+.head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between; 
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.nav-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; 
+}
+
+.nav {
+    display: flex;
+    gap: 80px;
+    list-style: none;
+    letter-spacing: 1px;
+    font-family: Inter;
+    font-size: 16px;
+}
+
+.nav li a {
+    color: #FFB273;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav li a:hover {
+    text-decoration: underline;
+}
+
+.nav2 {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+    letter-spacing: 1px;
+    font-family: Inter;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.nav2 li a {
+    color: #FFB273;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav2 li a:hover {
+    text-decoration: underline;
+}
+
+/*конец шапки!*/
+/*Поисковая строка+фон*/
+
+.AHA {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    width: 100%;
+}
+
+.search input {
+    background-color: #081130;
+    color: #FFB273;
+    width: 100%; 
+    max-width: 100%; 
+    height: 65px;
+    font-size: 20px;
+    border: 1px solid #FFB273;
+    padding: 0 60px 0 20px; 
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+}
+
+.character h1 {
+    padding: 50px 0;
+    font-size: 60px;
+    font-weight: 300;
+    text-align: left;
+    width: 100%;
+}
+
+.tr {
+    display: flex;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 10px 100px;
+}
+
+.char {
+    width: 315px;
+}
+
+.char .rt {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 315px;
+    height: 315px;
+}
+
+
+
+.info p {
+    text-align: left;
+}
+
+.char h1 {
+    font-weight: 300;
+    margin: 0;
+    font-size: 36px;
+}
+
+.char p {
+    margin-top: 20px;
+}
+
+.char img {
+    width: 300px;
+    height: auto;
+    object-fit: cover;
+    border: 3px solid #FFB273;
+}
+
+.char img {
+    width: 300px;
+    transition: color 0.3s ease;
+}
+
+.char img:hover {
+    width: 270px;
+}
+
+.char li {
+    list-style: none;
+    text-decoration: none;
+}
+
+.char li a {
+    color: #FFB273;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.char li a:hover {
+    text-decoration: underline;
+}
+
+/*Рекомендаии*/
+
+.rek {
+    display: flex;
+    align-items: start;
+    padding: 60px 0;
+}
+
+.rek h1 {
+    font-weight: 300;
+    margin: 0;
+    font-size: 60px;
+}
+
+/*подвал сайта*/
+
+/*.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-top: 1px solid #FFB273;
+}*/
+
+.footlog img {
+    width: 108px;
+}
+
+/* Основные стили футера */
+.site-footer {
+    border-top: 1px solid #FFB273; /* Тонкая линия сверху */
+}
+
+/* Сетка для колонок */
+.footer-grid {
+    display: flex;
+    gap: 40px;
+}
+
+/* Стили для логотипа и поиска */
+
+.footer-search-box input {
+    width: 100%;
+    padding: 15px 15px;
+    background: transparent;
+    border: 1px solid #FFB273;
+    color: #FFB273;
+    font-size: 16px;
+    outline: none;
+}
+
+.footer-search-box input::placeholder {
+    color: #FFB273;
+    opacity: 0.5;
+}
+
+/* Стили заголовков колонок (Меню, Помощь) */
+
+.footer-col {
+    margin: 50px 60px;
+}
+
+.footer-title {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #FFB273;
+}
+
+/* Стили ссылок */
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #FFB273;
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* Копирайт внизу */
+.footer-copyright {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+    margin: 25px;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr; /* Одна колонка на телефоне */
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-search-box {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}

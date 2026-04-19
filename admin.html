@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Конструктор персонажей</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="head">
+        <div class="icon"><li><a href="#"><img src="./image/logo.png" alt=""></a></li></div>
+        <div class="nav-container">
+            <div class="nav">
+                <li><a href="./HonkaiStarRail.html">Главная</a></li>
+                <li><a href="./HSRcharacter.html">Персонажи</a></li>
+                <li><a href="./subscritions.html">Подписки</a></li>
+            </div>
+        </div>
+        <div class="nav2">
+            <li><a href="profile.html">Личный кабинет</a></li>
+            <li><a href="#" onclick="logout()">Выход</a></li>
+        </div>
+    </header>
+
+    <div class="fon"></div>
+
+    <!-- Экран входа для админа -->
+    <div id="adminLogin" class="admin-login">
+        <div class="admin-login-box">
+            <h2>🔐 Вход для администратора</h2>
+            <input type="password" id="adminPassword" placeholder="Введите пароль администратора">
+            <button class="admin-btn" onclick="checkAdmin()">Войти</button>
+            <p id="loginError" class="error"></p>
+        </div>
+    </div>
+
+    <!-- Панель управления (скрыта до входа) -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <h1>⚙️ Конструктор персонажей</h1>
+        
+        <!-- Форма добавления/редактирования -->
+        <div class="character-form">
+            <h3 id="formTitle">➕ Добавить персонажа</h3>
+            <input type="hidden" id="charId">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Имя персонажа *</label>
+                    <input type="text" id="charName" placeholder="Например: Яо Гуан" maxlength="50" required>
+                </div>
+                <div class="form-group">
+                    <label>Путь к изображению *</label>
+                    <input type="text" id="charImage" placeholder="./image/Character.png" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Описание *</label>
+                <textarea id="charDescription" rows="4" maxlength="300" placeholder="Краткое описание персонажа..." required></textarea>
+                <small id="descCount">0/300</small>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" onclick="resetForm()">✕ Отмена</button>
+                <button type="button" class="save-btn" onclick="saveCharacter()">💾 Сохранить</button>
+            </div>
+        </div>
+
+        <!-- Список персонажей -->
+        <div class="characters-list-admin">
+            <h3>📋 Все персонажи (<span id="charCount">0</span>)</h3>
+            <div id="charactersGrid" class="characters-grid"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

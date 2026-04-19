@@ -1,0 +1,253 @@
+/* Экран входа админа */
+.admin-login {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.admin-login-box {
+    background: #081130;
+    border: 2px solid #FFB273;
+    padding: 40px;
+    border-radius: 0;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.admin-login-box h2 {
+    color: #FFB273;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.admin-login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: transparent;
+    border: 1px solid #FFB273;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.admin-login-box input:focus {
+    border-color: #FFB273;
+    box-shadow: 0 0 10px rgba(255, 178, 115, 0.3);
+}
+
+.error {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+/* Панель администратора */
+.admin-panel {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.admin-panel h1 {
+    color: #FFB273;
+    font-size: 40px;
+    font-weight: 300;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Форма персонажа */
+.character-form {
+    background: #081130;
+    border: 2px solid #FFB273;
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.character-form h3 {
+    color: #FFB273;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    color: #FFB273;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #FFB273;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #FFB273;
+    box-shadow: 0 0 10px rgba(255, 178, 115, 0.3);
+}
+
+.form-group small {
+    color: #FFB273;
+    opacity: 0.7;
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.cancel-btn,
+.save-btn,
+.admin-btn {
+    padding: 12px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn {
+    background: transparent;
+    border: 1px solid #FFB273;
+    color: #FFB273;
+}
+
+.cancel-btn:hover {
+    background: rgba(255, 178, 115, 0.1);
+}
+
+.save-btn,
+.admin-btn {
+    background: #FFB273;
+    color: #081130;
+    font-weight: 600;
+}
+
+.save-btn:hover,
+.admin-btn:hover {
+    background: #ffa05a;
+}
+
+/* Сетка персонажей */
+.characters-list-admin h3 {
+    color: #FFB273;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.character-card-admin {
+    background: #081130;
+    border: 2px solid #FFB273;
+    padding: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.character-card-admin img {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #FFB273;
+    object-fit: cover;
+}
+
+.character-card-admin .info {
+    flex: 1;
+}
+
+.character-card-admin h4 {
+    color: #FFB273;
+    font-size: 18px;
+    font-weight: 300;
+    margin-bottom: 5px;
+}
+
+.character-card-admin p {
+    font-size: 12px;
+    opacity: 0.8;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.character-card-admin .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border: none;
+    border-radius: 0;
+}
+
+.edit-btn {
+    background: transparent;
+    border: 1px solid #FFB273;
+    color: #FFB273;
+}
+
+.edit-btn:hover {
+    background: #FFB273;
+    color: #081130;
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid #ff6b6b;
+    color: #ff6b6b;
+}
+
+.delete-btn:hover {
+    background: #ff6b6b;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .characters-grid {
+        grid-template-columns: 1fr;
+    }
+}
